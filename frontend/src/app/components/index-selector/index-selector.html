@@ -1,0 +1,10 @@
+<nav class="index-tabs">
+  @for (idx of indices; track idx.id) {
+    <button
+      [class.active]="selectedIndex?.id === idx.id"
+      (click)="select(idx)">
+      {{ idx.name }}
+      <span class="exchange-badge">{{ idx.exchange }}</span>
+    </button>
+  }
+</nav>

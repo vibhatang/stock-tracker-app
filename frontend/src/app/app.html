@@ -1,0 +1,41 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">📈</span>
+        <span class="logo-text">Stock Tracker</span>
+      </div>
+      <span class="header-sub">Indian Market Indices</span>
+    </div>
+  </header>
+
+  <app-index-selector
+    [indices]="indices()"
+    [selectedIndex]="selectedIndex()"
+    (indexSelected)="selectIndex($event)">
+  </app-index-selector>
+
+  <main class="app-content">
+    @if (status() === 'idle' || status() === 'loading') {
+      <div class="status-message loading">
+        <span class="spinner"></span>
+        Loading stocks...
+      </div>
+    }
+
+    @if (status() === 'error') {
+      <div class="status-message error">
+        <span class="error-icon">⚠️</span>
+        {{ errorMessage() }}
+      </div>
+    }
+
+    @if (status() === 'success') {
+      <app-stock-list
+        [stocks]="stocks()"
+        [indexName]="selectedIndex()?.name || ''"
+        [fetchedAt]="fetchedAt()">
+      </app-stock-list>
+    }
+  </main>
+</div>

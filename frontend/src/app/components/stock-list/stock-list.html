@@ -1,0 +1,56 @@
+<section class="stock-list">
+  <div class="list-header">
+    <h2>{{ indexName }}</h2>
+    @if (fetchedAt) {
+      <span class="fetched-at">Updated: {{ fetchedAt | date:'HH:mm:ss, dd MMM yyyy' }}</span>
+    }
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Company</th>
+          <th>Ticker</th>
+          <th class="num">Price (INR)</th>
+          <th class="num">Change</th>
+          <th class="num">% Change</th>
+          <th class="center">Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (stock of stocks; track stock.ticker; let i = $index) {
+          <tr [class.positive]="stock.change !== null && stock.change > 0"
+              [class.negative]="stock.change !== null && stock.change < 0">
+            <td class="row-num">{{ i + 1 }}</td>
+            <td class="company">{{ stock.company_name }}</td>
+            <td class="ticker">{{ stock.ticker }}</td>
+            <td class="num price">
+              {{ stock.price !== null ? (stock.price | number:'1.2-2') : '—' }}
+            </td>
+            <td class="num change">
+              @if (stock.change !== null) {
+                {{ stock.change > 0 ? '+' : '' }}{{ stock.change | number:'1.2-2' }}
+              } @else {
+                —
+              }
+            </td>
+            <td class="num change">
+              @if (stock.change_pct !== null) {
+                {{ stock.change_pct > 0 ? '+' : '' }}{{ stock.change_pct | number:'1.2-2' }}%
+              } @else {
+                —
+              }
+            </td>
+            <td class="center">
+              <span class="source-badge" [ngClass]="'badge-' + stock.source">
+                {{ stock.source }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

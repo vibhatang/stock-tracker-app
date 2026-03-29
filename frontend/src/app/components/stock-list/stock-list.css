@@ -1,0 +1,119 @@
+.stock-list {
+  padding: 24px;
+}
+
+.list-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.list-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.fetched-at {
+  font-size: 12px;
+  color: #888;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+thead th {
+  background: #f0f4ff;
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  color: #444;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #dce4f5;
+}
+
+tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  color: #333;
+}
+
+tbody tr:hover {
+  background: #f8fbff;
+}
+
+.row-num {
+  color: #aaa;
+  font-size: 12px;
+  width: 36px;
+}
+
+.company {
+  font-weight: 500;
+  min-width: 200px;
+}
+
+.ticker {
+  font-family: 'Courier New', monospace;
+  color: #555;
+  font-size: 13px;
+}
+
+.num {
+  text-align: right;
+}
+
+.center {
+  text-align: center;
+}
+
+.price {
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+tr.positive .change {
+  color: #1e7e34;
+  font-weight: 600;
+}
+
+tr.negative .change {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+.source-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-live {
+  background: #d4edda;
+  color: #155724;
+}
+
+.badge-fallback {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.badge-unavailable {
+  background: #f8d7da;
+  color: #721c24;
+}
